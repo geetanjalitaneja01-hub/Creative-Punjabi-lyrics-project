@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aesthetic Punjabi Lyrics Project</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#0f0f14;
+      font-family:'Montserrat',sans-serif;
+    }
+
+    .frame{
+      width:85%;
+      max-width:900px;
+      min-height:520px;
+      border:2px solid rgba(255,255,255,0.25);
+      border-radius:18px;
+      overflow:hidden;
+      position:relative;
+      box-shadow:0 0 40px rgba(0,0,0,0.6);
+    }
+
+    .bg{
+      position:absolute;
+      inset:0;
+      background-size:cover;
+      background-position:center;
+      filter:brightness(0.55);
+      transition:background-image 1.5s ease-in-out;
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+    }
+
+    .content{
+      position:relative;
+      z-index:2;
+      height:100%;
+      padding:40px;
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    h1{
+      font-family:'Playfair Display',serif;
+      font-size:28px;
+      letter-spacing:1px;
+      text-align:center;
+      opacity:0.9;
+    }
+
+    .lyrics{
+      margin-top:30px;
+      font-size:22px;
+      line-height:1.8;
+      font-family:'Playfair Display',serif;
+      min-height:180px;
+      white-space:pre-line;
+    }
+
+    .cursor::after{
+      content:'|';
+      animation:blink 1s infinite;
+    }
+
+    @keyframes blink{
+      0%,50%{opacity:1}
+      51%,100%{opacity:0}
+    }
+
+    .controls{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+    }
+
+    button{
+      padding:10px 24px;
+      border:none;
+      border-radius:30px;
+      background:rgba(255,255,255,0.15);
+      color:#fff;
+      font-size:14px;
+      letter-spacing:1px;
+      cursor:pointer;
+      backdrop-filter:blur(6px);
+      transition:all 0.3s ease;
+    }
+
+    button:hover{
+      background:rgba(255,255,255,0.35);
+      transform:translateY(-2px);
+    }
+
+    .footer{
+      text-align:center;
+      font-size:12px;
+      opacity:0.7;
+    }
+  </style>
+</head>
+<body>
+
+<div class="frame">
+  <div class="bg" id="bg"></div>
+  <div class="overlay"></div>
+
+  <audio id="bgMusic" src="ikk_kudi_instrumental.mp3" preload="auto"></audio>
+  <div class="content">
+    <h1>Punjabi Lyrics • Aesthetic Web Project</h1>
+
+    <div class="lyrics cursor" id="lyrics"></div>
+
+    
+
+    <div class="footer">Inspired by modern Punjabi music • Student Project</div>
+  </div>
+</div>
+
+<script>
+  const songs = [
+    {
+      bg:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+      text:
+      "Shehar di raatan vich neon si roshni"
+      +"Dil mere vich tera hi zor chalda ae"
+      +"Khamoshi vi ajj geet ban jaandi ae"
+      +"Har kadam tera rhythm ch ae"
+      +"Shehar vi ajj slow-motion ch ae"
+    },
+    {
+      bg:"https://images.unsplash.com/photo-1499346030926-9a72daac6c63",
+      text:
+      "Teri smile cinematic lagdi ae"
+      +"Waqt ruk jaanda jadon tu langhdi ae"
+      +"Saah vi beat te chalne lagde ne"
+      +"Dil ajj Spotify mode ch ae"
+      +"Repeat te sirf tera naam ae"
+    },
+    {
+      bg:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429",
+      text:
+      "Yaadein vinyl record wang ghoomdiyaan ne"
+      +"Har ek line ch tu hi tu ae"
+      +"Shehar, raaste, khamoshi sab"
+      +"Ajj vi meri kahani ch tu ae"
+    }
+  ];
+
+  const lyricsBox = document.getElementById("lyrics");
+  const bg = document.getElementById("bg");
+  let songIndex = 0;
+  let charIndex = 0;
+
+  function startTypewriter() {
+    lyricsBox.textContent = "";
+    charIndex = 0;
+    const text = songs[songIndex].text;
+
+    bg.style.backgroundImage = `url(${songs[songIndex].bg})`;
+
+    const typing = setInterval(() => {
+      lyricsBox.textContent += text.charAt(charIndex);
+      lyricsBox.scrollTop = lyricsBox.scrollHeight;
+      charIndex++;
+
+      if (charIndex >= text.length) {
+        clearInterval(typing);
+        setTimeout(nextSong, 2500);
+      }
+    }, 45);
+  }
+
+  function nextSong() {
+    songIndex = (songIndex + 1) % songs.length;
+    startTypewriter();
+
+  // background music control
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.25; // soft volume
+  setTimeout(() => {
+    music.play().catch(() => {});
+  }, 2000);
+  }
+
+  startTypewriter();
+</script>
+
+</body>
+</html>
+
+
+<!--DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aesthetic Punjabi Lyrics Project</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#0f0f14;
+      font-family:'Montserrat',sans-serif;
+    }
+
+    .frame{
+      width:85%;
+      max-width:900px;
+      min-height:520px;
+      border:2px solid rgba(255,255,255,0.25);
+      border-radius:18px;
+      overflow:hidden;
+      position:relative;
+      box-shadow:0 0 40px rgba(0,0,0,0.6);
+    }
+
+    .bg{
+      position:absolute;
+      inset:0;
+      background-size:cover;
+      background-position:center;
+      filter:brightness(0.55);
+      transition:background-image 1.5s ease-in-out;
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+    }
+
+    .content{
+      position:relative;
+      z-index:2;
+      height:100%;
+      padding:40px;
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    h1{
+      font-family:'Playfair Display',serif;
+      font-size:28px;
+      letter-spacing:1px;
+      text-align:center;
+      opacity:0.9;
+    }
+
+    .lyrics{
+      margin-top:30px;
+      font-size:22px;
+      line-height:1.8;
+      font-family:'Playfair Display',serif;
+      min-height:180px;
+      white-space:pre-line;
+    }
+
+    .cursor::after{
+      content:'|';
+      animation:blink 1s infinite;
+    }
+
+    @keyframes blink{
+      0%,50%{opacity:1}
+      51%,100%{opacity:0}
+    }
+
+    .controls{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+    }
+
+    button{
+      padding:10px 24px;
+      border:none;
+      border-radius:30px;
+      background:rgba(255,255,255,0.15);
+      color:#fff;
+      font-size:14px;
+      letter-spacing:1px;
+      cursor:pointer;
+      backdrop-filter:blur(6px);
+      transition:all 0.3s ease;
+    }
+
+    button:hover{
+      background:rgba(255,255,255,0.35);
+      transform:translateY(-2px);
+    }
+
+    .footer{
+      text-align:center;
+      font-size:12px;
+      opacity:0.7;
+    }
+  </style>
+</head>
+<body>
+
+<div class="frame">
+  <div class="bg" id="bg"></div>
+  <div class="overlay"></div>
+
+  <div class="content">
+    <h1>Punjabi Lyrics • Aesthetic Web Project</h1>
+
+    <div class="lyrics cursor" id="lyrics"></div>
+
+    
+
+    <div class="footer">Inspired by modern Punjabi music • Student Project</div>
+  </div>
+</div>
+
+<script>
+  const songs = [
+    {
+      bg:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+      text:
+      "Je Tu Labda Wafa Phirda Nai Labbni"
+    +"Roop Duja Ae Saza Da Sajan Sajni"
+    +"Jadon Apna Begana Hoya Takdeyaan nahi"
+    +"Rondeyaan Nu Thaan Nahi Tenu Ae Labni "
+    /*  "Shehar di raatan vich neon si roshni"
+      +"Dil mere vich tera hi zor chalda ae"
+      +"Khamoshi vi ajj geet ban jaandi ae"
+      +"Har kadam tera rhythm ch ae"
+      +"Shehar vi ajj slow-motion ch ae"
+    },*/
+    },
+    {
+      bg:"https://images.unsplash.com/photo-1499346030926-9a72daac6c63",
+      text:
+      "Labni labni Labni Asi Aa Deewane Bas"
+    + "Te Sade Kol Khazane Nai"
+    + "Te Jinna Kol Khazane Nai"
+    + "Laundi Ohna Naal Yaraane Nai"
+     /* "Teri smile cinematic lagdi ae"
+      +"Waqt ruk jaanda jadon tu langhdi ae"
+      +"Saah vi beat te chalne lagde ne"
+      +"Dil ajj Spotify mode ch ae"
+      +"Repeat te sirf tera naam ae"*/
+    },
+    {
+      bg:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429",
+      text:
+    +"Duniyaaa Matlabi Duniya"
+    +"Sunke Na Kar Ansuniyaan"
+    +"Fer Kahi Na Tu Dasseya Ni Dasseya Ni"
+    + "Sun O Gal Sun Dilbar Jani"
+    + "Jag Wafa Teri Nadani"
+    + "Na Koi Tere Gham Da Haani"
+    + "Raja Jhuthe Jhuthi Rani"
+    + "Sun O Gal Sun Dilbar Jani"
+    }
+     /* "Yaadein vinyl record wang ghoomdiyaan ne"
+      +"Har ek line ch tu hi tu ae"
+      +"Shehar, raaste, khamoshi sab"
+      +"Ajj vi meri kahani ch tu ae"
+    }*/
+  ];
+/*''
+1
+Je Tu Labda Wafa Phirda Nai Labbni
+Roop Duja Ae Saza Da Sajan Sajni
+Jadon Apna Begana Hoya Takdeyaan nahi
+Rondeyaan Nu Thaan Nahi Tenu Ae Labni Labni LabniMusic Composition Software
+
+2
+Asi Aa Deewane Bas
+Te Sade Kol Khazane Nai
+Te Jinna Kol Khazane Nai
+Laundi Ohna Naal Yaraane Nai
+
+3
+Duniya Matlabi Duniya
+Sunke Na Kar Ansuniyaan
+Fer Kahi Na Tu Dasseya Ni Dasseya Ni
+
+Sun O Gal Sun Dilbar Jani
+Jag Wafa Teri Nadani
+Na Koi Tere Gham Da Haani
+Raja Jhuthe Jhuthi Rani
+
+Sun O Gal Sun Dilbar Jani
+Jag Wafa Teri Nadani
+Na Koi Tere Gham Da Haani
+Raja Jhuthe Jhuthi Rani
+
+Jhuthi Rani Jhuthi Rani Jhuthi Rani
+Raja Jhuthe Jhuthi Rani
+
+Yeah Yeah
+Oh Jhuthi Rani Jhuthi Rani
+Main Fadhan Ohde Dhokhe Aggon Paandi Aa Kahani
+Oh Kehndi Kar Vishvaas Haigi Nahio Wish Khaas
+Dena Chaundi Dhokha Nahi Si Ho Gayi Nadani
+
+Nadan Nahi Ae Hoshiyar Bahot
+Duniya aE Kise Di Nahi Ehde Yaar Bohat
+Tu Maan Baitha Ehnu Aakhri
+Jaanda Nahi Veere Haige Ehde Yaar BohatGal Sun Merchandise
+
+Na Kari Yaara Pyar Nahi Milni Wafa
+ohNa Pyaar Haiga Sarna Ni Apni Dafa
+Haan Kari Izhaar Naa Tu Kari Aitbaar
+Tu Kinu Sooli Chadhna Main Likh ke Dawan ya ya
+
+Chann Chann Aakhein Jihnu Rataan Ohne Pauniyan Ne
+Paani Jihne Rang Chadhaya Aggaan Ohne Launiya
+*/
+  const lyricsBox = document.getElementById("lyrics");
+  const bg = document.getElementById("bg");
+  let songIndex = 0;
+  let charIndex = 0;
+
+  function startTypewriter() {
+    lyricsBox.textContent = "";
+    charIndex = 0;
+    const text = songs[songIndex].text;
+
+    bg.style.backgroundImage = `url(${songs[songIndex].bg})`;
+
+    const typing = setInterval(() => {
+      lyricsBox.textContent += text.charAt(charIndex);
+      lyricsBox.scrollTop = lyricsBox.scrollHeight;
+      charIndex++;
+
+      if (charIndex >= text.length) {
+        clearInterval(typing);
+        setTimeout(nextSong, 2500);
+      }
+    }, 45);
+  }
+
+  function nextSong() {
+    songIndex = (songIndex + 1) % songs.length;
+    startTypewriter();
+  }
+
+  startTypewriter();
+</script>
+
+</body>
+</html-->
